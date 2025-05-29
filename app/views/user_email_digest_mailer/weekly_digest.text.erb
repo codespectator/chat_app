@@ -1,0 +1,4 @@
+Hey,
+
+<%= pluralize(Message.count_from_monday, "message") %> have been exchanged in the last week.
+<%= pluralize(Message.count_since_last_message_for(@user.id), "message") %> since your last message on the <%= @user.messages.last.created_at.strftime("#{@user.messages.last.created_at.day.ordinalize} of %B") %>.

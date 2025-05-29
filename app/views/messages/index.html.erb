@@ -1,0 +1,35 @@
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-lg">
+    <div class="md:flex md:items-center md:justify-between">
+      <div class="min-w-0 flex-1">
+        <h2 class="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">General Chat</h2>
+      </div>
+    </div>
+
+    <ul role="list" id="messages" class="mt-10 space-y-6">
+      <%= render @messages %>
+    </ul>
+
+    <!-- New comment form -->
+    <div class="mt-6 flex gap-x-3">
+    <span class="inline-flex size-8 items-center justify-center rounded-full bg-gray-500">
+      <span class="text-sm font-medium text-white"><%= current_user.initial %></span>
+    </span>
+    <%= form_for @message, remote: true, html: { class: "relative flex-auto" } do |f| %>
+        <div class="overflow-hidden rounded-lg pb-12 outline outline-1 -outline-offset-1 outline-gray-300 focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
+          <label for="comment" class="sr-only">Add your comment</label>
+          <%= f.text_field :content, autocomplete: false, class: "block w-full resize-none bg-transparent px-3 py-1.5 text-base text-gray-900 placeholder:text-gray-400 focus:outline focus:outline-0 sm:text-sm/6", placeholder: "Add your comment..." %>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 flex justify-between py-2 pl-3 pr-2">
+          <button type="submit" class="rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Comment</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+<%= javascript_tag type: 'application/javascript' do %>
+  window.onload = function(event) {
+    window.scrollTo(0, document.body.scrollHeight);
+  };
+<% end %>

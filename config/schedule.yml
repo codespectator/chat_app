@@ -1,0 +1,10 @@
+default: &default
+  weekly_email:
+    class: ScheduleEmailDigestJob
+    schedule: every sunday at 11pm
+
+development:
+  <<: *default
+
+production:
+  <<: *default
